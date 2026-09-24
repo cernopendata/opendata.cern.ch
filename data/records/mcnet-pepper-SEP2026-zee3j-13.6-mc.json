@@ -1,0 +1,95 @@
+[
+  {
+    "abstract": {
+      "description": "Simulated parton-level proton-proton collisions at 13.6 TeV – beta release from the PEPPER generator"
+    },
+    "accelerator": "CERN-LHC",
+    "categories": {
+      "source": "PEPPER Collaboration"
+    },
+    "collaboration": {
+      "name": "PEPPER collaboration"
+    },
+    "collections": [
+      "PEPPER-Primary-Datasets"
+    ],
+    "collision_information": {
+      "energy": "13.6TeV",
+      "type": "pp"
+    },
+    "date_published": "2026",
+    "date_reprocessed": "2026",
+    "distribution": {
+      "formats": [
+        "hdf5"
+      ],
+      "number_events": 5000000,
+      "number_files": 5,
+      "size": 1591566650
+    },
+    "experiment": [],
+    "files": [
+      {
+        "checksum": "adler32:137b1ac4",
+        "size": 248876705,
+        "uri": "root://eospublic.cern.ch//eos/opendata/cms/upload/tibor/zee3j-13.6.hdf5"
+      },
+      {
+        "checksum": "adler32:7dda9da1",
+        "size": 283442303,
+        "uri": "root://eospublic.cern.ch//eos/opendata/cms/upload/tibor/zee4j-13.6.hdf5"
+      },
+      {
+        "checksum": "adler32:c01c8218",
+        "size": 318484391,
+        "uri": "root://eospublic.cern.ch//eos/opendata/cms/upload/tibor/zee5j-13.6.hdf5"
+      },
+      {
+        "checksum": "adler32:57005786",
+        "size": 352823806,
+        "uri": "root://eospublic.cern.ch//eos/opendata/cms/upload/tibor/zee6j-13.6.hdf5"
+      },
+      {
+        "checksum": "adler32:51cbbce5",
+        "size": 387939445,
+        "uri": "root://eospublic.cern.ch//eos/opendata/cms/upload/tibor/zee7j-13.6.hdf5"
+      }
+    ],
+    "keywords": [
+      "LPCC-MC",
+      "MCnet"
+    ],
+    "license": {
+      "attribution": "CC0-1.0"
+    },
+    "methodology": {
+      "description": "<p>This dataset includes e<sup>+</sup>e<sup>-</sup> + jets production events generated at leading order. Each file contains 1,000,000 parton-level events and corresponds to a different final-state jet multiplicity between 3 and 7 jets in LHEH5 format. The files are compressed HDF5 files. The events have been generated in large batches but have been shuffled to remove correlation between events. The detailed settings used in event generation are stored in the header of each event file.</p>"
+    },
+    "publisher": "CERN Open Data Portal",
+    "recid": "900",
+    "run_period": [
+      "2025",
+      "2026"
+    ],
+    "title": "Simulated parton-level proton-proton collisions at 13.6 TeV – beta release from the PEPPER generator",
+    "type": {
+      "primary": "Dataset",
+      "secondary": [
+        "Simulated"
+      ]
+    },
+    "usage": {
+      "description": "<p>The MC simulation provided by the PEPPER collaboration in LHEH5 format is released under a CC0 license; citation of the data and acknowledgement of the collaboration is requested. This format can be used directly used as input by SHERPA and PYTHIA for additional particle-level simulation steps and is primarily intended for research purposes.</p><p>Extensive instructions for interacting with the data, as well as documentation of the dataset naming conventions and their contents, are provided in the PEPPER manual page on the LHEH5 formated linked below. Please be sure to cite the Open Data that you use, in line with the policy below.</p>",
+      "links": [
+        {
+          "description": "PEPPER manual",
+          "url": "https://spice-mc.gitlab.io/pepper/intro.html"
+        },
+        {
+          "description": "More about the LHEH5 format",
+          "url": "https://spice-mc.gitlab.io/pepper/reference/lheh5_format.html"
+        }
+      ]
+    }
+  }
+]
