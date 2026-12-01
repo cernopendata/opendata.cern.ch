@@ -1,0 +1,271 @@
+<title>JADE Run Coverage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical survey of the JADE tape scan
+   IDEA a detector run-plan chart: run number is the shared x axis for every panel
+   PICTURE run coverage map, one row per tape, runs as density cells, so overlaps stack vertically
+   COLOUR white ground, ink #101418, yellow slab on the key figure, four selection colours
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT title and figures across the top, coverage map full width, energy panel on the same x axis, matrix + lists, tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e8ecef);--mute:light-dark(#56616c,#9eaab4);--rule:light-dark(#e1e5e9,#2a333b);--band:light-dark(#f3f5f7,#171e25);--hi:light-dark(#ffd84a,#6b5a12);--s1:light-dark(#c1121f,#ff6b6b);--s2:light-dark(#2e6f8e,#62afd8);--s3:light-dark(#c98500,#f2b84b);--s4:light-dark(#3d8b5a,#6cc58f);--sim:light-dark(#7a4fb0,#b08ce0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;max-width:22ch}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;font-weight:800;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{color:var(--mute);font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 24px;margin:20px 0 18px;border-top:1px solid var(--rule);padding-top:14px}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.key b{background:var(--hi);display:inline-block;padding:0 6px;margin-left:-6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:6px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:240px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:4px;white-space:nowrap;z-index:2}
+.note{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:700;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:6px 10px 6px 0;vertical-align:top}
+td.n,th.n{text-align:right}
+.nw{white-space:nowrap}
+.sec{border-top:1px solid var(--rule)}
+ul.plain{list-style:none;padding:0;margin:0;font-size:14px}
+ul.plain li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:5px 0}
+details summary{cursor:pointer;font-weight:700;font-size:14px;margin:10px 0}
+.err{color:var(--s1)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 6px 5px 0}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>JADE tapes: run coverage, overlaps and energies</h1>
+  <p class="lede" id="lede">Every non-empty file on the 166 JADE tapes was read with <code>jadedatainfo</code> (<code>datacatalog/</code> of the JADE software). Each row below is one collision-data tape; each cell is a block of 100 run numbers, darker where the tape holds more events.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="legend" id="legend"></div>
+  <div class="fig" id="cov"><canvas></canvas></div>
+  <p class="note">Rows are ordered by tape number; colour is the current median-events-per-run class. Rules mark the tape series JAD100 and JAD147. Hover a row for its numbers.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Centre-of-mass energy against run number</h2>
+  <p class="note">One dot per distinct run (energy from the tape with most events of that run). Right: events per 0.5 GeV, counting each run once at its largest selection.</p>
+  <div class="fig" id="ene" style="height:420px"><canvas></canvas></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>Which tapes share runs</h2>
+    <p class="note">Cell shade = shared distinct runs ÷ runs on the smaller tape. Dark off-diagonal blocks are tapes holding the same runs; a full-strength cell is a copy or a subset.</p>
+    <div class="fig" id="mat"><canvas></canvas></div>
+  </div>
+  <div>
+    <h2>Identical files</h2>
+    <p class="note" id="dupnote"></p>
+    <ul class="plain" id="duplist"></ul>
+    <h2 style="margin-top:28px">Strongest overlaps</h2>
+    <p class="note">Tape pairs where the smaller tape's runs are almost all on the other one.</p>
+    <ul class="plain" id="pairlist"></ul>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Run ranges and energies by year</h2>
+  <p class="note">Run range is the 0.5–99.5 % span of runs dated in that year. Events count each run once, at the tape with the most events for it.</p>
+  <div class="scroll"><table id="ytab"></table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>Simulated tapes</h2>
+    <p class="note">Run number 0. Beam energies are the values written into the event headers by the simulation.</p>
+    <div class="scroll"><table id="mctab"></table></div>
+  </div>
+  <div>
+    <h2>Files not read</h2>
+    <ul class="plain" id="faillist"></ul>
+    <p class="note" style="margin-top:10px">Source: <code>datacatalog/jade_tapes.sqlite</code> of the JADE software, 2863 files, scanned 6 December 2026.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+const SEL = ['', 'Selection 1 · ~4500 ev/run', 'Selection 2 · 300–3000', 'Selection 3 · 50–300', 'Selection 4 · under 50'];
+const RMAX = 30500;
+let S, R, C = {};
+const probe = document.createElement('span'); probe.style.display = 'none'; document.body.appendChild(probe);
+function col(v) { probe.style.color = `var(${v})`; const m = getComputedStyle(probe).color.match(/[\d.]+/g); return m.slice(0, 3).map(Number); }
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function colours() { for (const k of ['--bg','--ink','--mute','--rule','--band','--s1','--s2','--s3','--s4']) C[k] = col(k); }
+function setup(fig) {
+  const cv = fig.querySelector('canvas'), W = fig.clientWidth, H = fig.clientHeight, d = devicePixelRatio || 1;
+  cv.width = W * d; cv.height = H * d; const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+  g.clearRect(0, 0, W, H); g.font = '13px Manrope, system-ui, sans-serif'; g.textBaseline = 'middle'; return [g, W, H];
+}
+function tip(fig, html, x, y) {
+  let t = fig.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; fig.appendChild(t); }
+  if (html == null) { t.hidden = true; return; }
+  t.hidden = false; t.innerHTML = html; const w = t.offsetWidth;
+  t.style.left = Math.max(0, Math.min(x + 14, fig.clientWidth - w)) + 'px'; t.style.top = (y + 14) + 'px';
+}
+const selCol = s => C['--s' + (s || 4)];
+
+/* coverage map */
+const cov = $('#cov'), CV = {L: 62, R: 8, T: 24, B: 26};
+function xsFor(W, m) { return r => m.L + r / RMAX * (W - m.L - m.R); }
+function yearBands(g, xs, top, bot, label) {
+  S.years.forEach((y, i) => {
+    const a = i ? (S.years[i-1].rmax + y.rmin) / 2 : 0, b = i < S.years.length - 1 ? (y.rmax + S.years[i+1].rmin) / 2 : RMAX;
+    if (i % 2 === 0) { g.fillStyle = rgba(C['--band'], 1); g.fillRect(xs(a), top, xs(b) - xs(a), bot - top); }
+    if (label) { g.fillStyle = rgba(C['--mute'], 1); g.textAlign = 'center'; g.fillText(y.y, (xs(a) + xs(b)) / 2, top - 12); }
+  });
+}
+function runAxis(g, xs, y, W) {
+  g.fillStyle = rgba(C['--mute'], 1); g.textAlign = 'center';
+  const step = W < 560 ? 10000 : 5000;
+  for (let r = 0; r <= 30000; r += step) g.fillText(r === 0 ? '0' : (r / 1000) + 'k', xs(r), y + 12);
+  g.fillText('run', xs(RMAX) - 10, y + 12);
+}
+function drawCov() {
+  const n = S.tapes.length, rh = cov.clientWidth < 560 ? 3 : 4.4;
+  cov.style.height = (CV.T + CV.B + n * rh) + 'px';
+  const [g, W, H] = setup(cov), xs = xsFor(W, CV), bw = Math.max(1, xs(S.B) - xs(0));
+  yearBands(g, xs, CV.T, H - CV.B, true);
+  let vmax = 1; S.tapes.forEach(t => t.h.forEach(([, v]) => { if (v > vmax) vmax = v; }));
+  const lv = Math.log10(vmax);
+  S.tapes.forEach((t, i) => {
+    const y = CV.T + i * rh, c = selCol(t.sel);
+    g.fillStyle = rgba(c, 1); g.fillRect(CV.L - 8, y, 5, rh - .4);
+    t.h.forEach(([b, v]) => { g.fillStyle = rgba(c, .18 + .82 * Math.log10(v) / lv); g.fillRect(xs(b * S.B), y, bw, rh - .4); });
+    if (t.t === 'JAD100' || t.t === 'JAD147') { g.fillStyle = rgba(C['--ink'], 1); g.fillRect(CV.L - 8, y - .7, W - CV.L - CV.R + 8, 1); }
+  });
+  g.fillStyle = rgba(C['--mute'], 1); g.textAlign = 'right';
+  S.tapes.forEach((t, i) => { if (i % (rh < 4 ? 20 : 10) === 0 || t.t === 'JAD100' || t.t === 'JAD147') g.fillText(t.t, CV.L - 12, CV.T + i * rh + rh / 2); });
+  runAxis(g, xs, H - CV.B, W);
+}
+cov.addEventListener('mousemove', e => {
+  const r = cov.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const rh = (cov.clientHeight - CV.T - CV.B) / S.tapes.length, i = Math.floor((y - CV.T) / rh), t = S.tapes[i];
+  if (!t || x < CV.L - 10) return tip(cov, null);
+  const run = (x - CV.L) / (cov.clientWidth - CV.L - CV.R) * RMAX, b = Math.floor(run / S.B), cell = t.h.find(h => h[0] === b);
+  tip(cov, `<b>${esc(t.t)}</b> · ${t.sel ? 'Selection ' + t.sel : ''} · median ${fmt(Math.round(t.med))} ev/run<br>runs ${t.rmin}–${t.rmax} · ${t.y0}–${t.y1} · ${fmt(t.nr)} runs · ${fmt(t.ev)} events<br>${fmt(t.shared)} runs also on other tapes${t.dupf ? ` · ${t.dupf} identical file(s)` : ''}` +
+    (cell ? `<br>runs ${b*S.B}–${b*S.B+S.B-1}: ${fmt(cell[1])} events` : ''), x, y);
+});
+cov.addEventListener('mouseleave', () => tip(cov, null));
+
+/* energy vs run */
+const ene = $('#ene'), EM = {L: 46, R: 8, T: 24, B: 26}, EY = [8, 48];
+function drawEne() {
+  const [g, W, H] = setup(ene), hw = Math.min(170, W * .24), xs = xsFor(W - hw - 12, EM);
+  const ys = e => EM.T + (EY[1] - Math.min(EY[1], Math.max(EY[0], e))) / (EY[1] - EY[0]) * (H - EM.T - EM.B);
+  yearBands(g, xs, EM.T, H - EM.B, true);
+  g.textAlign = 'right';
+  for (let e = 10; e <= 45; e += 5) { g.fillStyle = rgba(C['--rule'], 1); g.fillRect(EM.L, ys(e), W - EM.L - EM.R, 1); g.fillStyle = rgba(C['--mute'], 1); g.fillText(e, EM.L - 8, ys(e)); }
+  g.save(); g.translate(12, (EM.T + H - EM.B) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('Ecm, GeV', 0, 0); g.restore();
+  g.fillStyle = rgba(C['--s2'], .5);
+  for (const [r, e, ev] of R) { const rad = ev > 3000 ? 2.2 : ev > 300 ? 1.6 : 1.1; g.fillRect(xs(r) - rad / 2, ys(e) - rad / 2, rad, rad); }
+  runAxis(g, xs, H - EM.B, W - hw);
+  const hb = {}; let hm = 0; for (const [, e, ev] of R) { const k = Math.floor(e * 2) / 2; hb[k] = (hb[k] || 0) + ev; if (hb[k] > hm) hm = hb[k]; }
+  const x0 = W - hw, bh = Math.max(1, ys(EY[0]) - ys(EY[0] + .5) - .5);
+  g.fillStyle = rgba(C['--ink'], 1); g.fillRect(x0, EM.T, 1, H - EM.T - EM.B);
+  const top = Object.entries(hb).sort((a, b) => b[1] - a[1]).slice(0, 5).map(a => +a[0]);
+  for (const [k, v] of Object.entries(hb)) {
+    const w = (hw - 56) * v / hm, y = ys(+k + .5);
+    g.fillStyle = rgba(C['--s2'], 1); g.fillRect(x0 + 1, y, w, bh);
+    if (top.includes(+k)) { g.fillStyle = rgba(C['--ink'], 1); g.textAlign = 'left'; g.fillText(`${(+k).toFixed(1)}`, x0 + w + 5, y + bh / 2); }
+  }
+  g.fillStyle = rgba(C['--mute'], 1); g.textAlign = 'left'; g.fillText('events', x0 + 4, EM.T - 12);
+  ene._m = {xs, ys, hw};
+}
+ene.addEventListener('mousemove', e => {
+  const r = ene.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = ene._m;
+  if (!m || x < EM.L || x > ene.clientWidth - m.hw - 12) return tip(ene, null);
+  let best = null, bd = 64;
+  for (const p of R) { const dx = m.xs(p[0]) - x, dy = m.ys(p[1]) - y, d = dx*dx + dy*dy; if (d < bd) { bd = d; best = p; } }
+  if (!best) return tip(ene, null);
+  const d = String(best[3]);
+  tip(ene, `run <b>${best[0]}</b> · ${best[1].toFixed(2)} GeV<br>${fmt(best[2])} events · on ${best[4]} tape(s)${best[3] ? `<br>${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}` : ''}`, x, y);
+});
+ene.addEventListener('mouseleave', () => tip(ene, null));
+
+/* overlap matrix */
+const mat = $('#mat'), MM = 52;
+let P = null;
+function drawMat() {
+  const n = S.tapes.length, W = mat.clientWidth, sz = Math.min(W, 620);
+  mat.style.height = sz + 'px';
+  const [g] = setup(mat), cs = (sz - MM) / n;
+  if (!P) { P = new Map(); S.pairs.forEach(([a, b, k, na, nb]) => P.set(a + '|' + b, [k, k / Math.min(na, nb)])); }
+  const idx = new Map(S.tapes.map((t, i) => [t.t, i]));
+  g.fillStyle = rgba(C['--band'], 1); g.fillRect(MM, MM, n * cs, n * cs);
+  for (const [key, [k, f]] of P) {
+    const [a, b] = key.split('|'), i = idx.get(a), j = idx.get(b); if (i == null || j == null) continue;
+    g.fillStyle = rgba(C['--s2'], Math.min(1, .08 + .92 * f));
+    g.fillRect(MM + j * cs, MM + i * cs, Math.max(cs, 1), Math.max(cs, 1)); g.fillRect(MM + i * cs, MM + j * cs, Math.max(cs, 1), Math.max(cs, 1));
+  }
+  S.tapes.forEach((t, i) => { g.fillStyle = rgba(selCol(t.sel), 1); g.fillRect(MM + i * cs, MM + i * cs, Math.max(cs, 1.5), Math.max(cs, 1.5)); g.fillRect(MM - 8, MM + i * cs, 5, cs); g.fillRect(MM + i * cs, MM - 8, cs, 5); });
+  g.fillStyle = rgba(C['--mute'], 1);
+  S.tapes.forEach((t, i) => {
+    if (i % 20 && t.t !== 'JAD100' && t.t !== 'JAD147') return;
+    g.textAlign = 'right'; g.fillText(t.t.slice(3), MM - 12, MM + i * cs + cs / 2);
+    g.save(); g.translate(MM + i * cs + cs / 2, MM - 12); g.rotate(-Math.PI / 2); g.textAlign = 'left'; g.fillText(t.t.slice(3), 0, 0); g.restore();
+  });
+  mat._cs = cs;
+}
+mat.addEventListener('mousemove', e => {
+  const r = mat.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, cs = mat._cs;
+  const i = Math.floor((y - MM) / cs), j = Math.floor((x - MM) / cs), a = S.tapes[i], b = S.tapes[j];
+  if (!a || !b || x < MM || y < MM) return tip(mat, null);
+  if (i === j) return tip(mat, `<b>${a.t}</b> · ${fmt(a.nr)} runs`, x, y);
+  const [p, q] = a.t < b.t ? [a, b] : [b, a], v = P.get(p.t + '|' + q.t);
+  tip(mat, `<b>${p.t} × ${q.t}</b><br>${v ? fmt(v[0]) + ' shared runs · ' + Math.round(100 * v[1]) + '% of the smaller tape' : 'under 50 shared runs'}`, x, y);
+});
+mat.addEventListener('mouseleave', () => tip(mat, null));
+
+function lists() {
+  const T = new Map(S.tapes.map(t => [t.t, t]));
+  const total = R.length, multi = R.filter(r => r[4] > 1).length, ev = R.reduce((s, r) => s + r[2], 0);
+  const ns = R.map(r => r[4]).sort((a, b) => a - b), med = ns[ns.length >> 1];
+  const emin = Math.min(...S.years.map(y => y.emin).filter(e => e >= 10)), emax = Math.max(...S.years.map(y => y.emax).filter(e => e < 50));
+  $('#kpis').innerHTML = [
+    ['key', fmt(total), 'distinct data runs, 1979–1986'],
+    ['', Math.round(100 * multi / total) + '%', `of runs are on 2+ tapes (median ${med})`],
+    ['', fmt(Math.round(ev / 1e6 * 10) / 10) + ' M', 'events, each run counted once'],
+    ['', `${emin.toFixed(0)}–${emax.toFixed(1)}`, 'GeV centre-of-mass energy'],
+    ['', S.tapes.length, 'collision tapes, plus 8 simulated']
+  ].map(([c, b, s]) => `<div class="kpi ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#legend').innerHTML = [1, 2, 3, 4].map(s => `<span><i style="background:var(--s${s})"></i>${SEL[s]}</span>`).join('');
+  const groups = {}; S.dups.forEach(d => { const ts = d.split(' = ').map(x => x.split('/')[0]).join(' = '); groups[ts] = (groups[ts] || 0) + 1; });
+  $('#dupnote').textContent = `${S.dups.length} files on EOS have the same size and adler32 checksum as a file on another tape.`;
+  $('#duplist').innerHTML = Object.entries(groups).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<li><span>${esc(k)}</span><span class="nw">${v} file${v > 1 ? 's' : ''}</span></li>`).join('');
+  $('#pairlist').innerHTML = S.pairs.filter(p => p[2] >= 200).map(p => [p, p[2] / Math.min(p[3], p[4])]).sort((a, b) => b[1] - a[1] || b[0][2] - a[0][2]).slice(0, 12)
+    .map(([p, f]) => `<li><span>${p[0]} × ${p[1]}</span><span class="nw">${fmt(p[2])} runs · ${Math.round(100 * f)}%</span></li>`).join('');
+  $('#ytab').innerHTML = '<thead><tr><th>Year</th><th class="n">Runs</th><th>Run range</th><th class="n">Events</th><th>Ecm range, GeV</th><th>Main energies, GeV (runs)</th></tr></thead><tbody>' +
+    S.years.map(y => `<tr><td>${y.y}</td><td class="n">${fmt(y.nruns)}</td><td class="nw">${y.rmin}–${y.rmax}</td><td class="n">${fmt(y.ev)}</td><td class="nw">${y.emin.toFixed(1)}–${y.emax.toFixed(1)}</td><td>${y.top.map(([e, c]) => `<span class="nw">${e.toFixed(1)} (${c})</span>`).join(', ')}</td></tr>`).join('') + '</tbody>';
+  const mcev = S.mc.filter(m => m.e.reduce((s, x) => s + x[1], 0) > 100);
+  $('#mctab').innerHTML = '<thead><tr><th>Tape</th><th class="n">Events</th><th>Ecm, GeV (events)</th></tr></thead><tbody>' +
+    mcev.map(m => `<tr><td>${esc(m.t)}</td><td class="n">${fmt(m.e.reduce((s, x) => s + x[1], 0))}</td><td>${m.e.filter(x => x[1] > 1000).map(([e, v]) => `<span class="nw">${e.toFixed(2)} (${fmt(v)})</span>`).join(', ')}</td></tr>`).join('') + '</tbody>';
+  const why = {139: 'jadedatainfo crashed (segfault)', 143: 'hung, stopped', 1: 'no event with a HEAD bank'};
+  $('#faillist').innerHTML = S.unscanned.length === 0 ? '<li><span>All files were read.</span></li>' : S.unscanned.map(([t, f, rc]) => `<li><span>${esc(t)}/${esc(f)}</span><span class="err">${esc(why[rc] || 'rc ' + rc)}</span></li>`).join('');
+}
+function drawAll() { colours(); drawCov(); drawEne(); drawMat(); }
+Promise.all([fetch('summary.json').then(r => r.json()), fetch('runs.json').then(r => r.json())]).then(([s, r]) => {
+  S = s; R = r; S.tapes.sort((a, b) => a.t < b.t ? -1 : 1); lists(); drawAll();
+  let w = 0; const ro = new ResizeObserver(() => { const nw = document.body.clientWidth; if (nw !== w) { w = nw; drawAll(); } }); ro.observe(document.body);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+  const mo = new MutationObserver(drawAll); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  document.fonts && document.fonts.ready.then(drawAll);
+}).catch(e => { $('#lede').textContent = 'Could not load the scan data: ' + e; });
+}
+</script>
