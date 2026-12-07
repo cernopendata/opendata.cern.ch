@@ -55,6 +55,7 @@ ready environment. They are a recommendation for a quick start, not a requiremen
    The full list of packages is in the
    [README of the repository](https://github.com/andriish/JADE/blob/master/README.md#installing-the-dependencies)
    and in the Dockerfiles of the official images. On Fedora the same packages are used.
+   The COPR packages are built from the recipes of [HEPrpms](https://github.com/andriish/HEPrpms), described in T. Hahn and A. Verbytskyi, "Deployment of High Energy Physics software with a standard method", [arXiv:2210.17261](https://arxiv.org/abs/2210.17261).
 2. Build and install the software from the repository directory:
    ```
    sh jadeinstall.sh --bits=64
