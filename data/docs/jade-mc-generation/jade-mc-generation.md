@@ -1,61 +1,77 @@
-This document describes the production of simulated (Monte Carlo) event samples for JADE.
+This document describes the production and analysis of simulated (Monte Carlo, MC) event samples for JADE.
 
-1. ["Stages of the simulation"](#stages)
+1. ["Stages of simulation"](#stages)
 2. ["Which generators to use"](#generators)
 3. ["Most important settings"](#settings)
-4. ["Simulation of the detector"](#detector)
-5. ["Examples"](#examples)
+4. ["Detector simulation"](#simulation)
+5. ["The complete chain"](#chain)
 
-## <a name="stages">"Stages of the simulation"</a>
+## <a name="stages">"Stages of simulation"</a>
 
-The simulation of the events observed in the JADE detector has two large stages: the simulation of the final state
-of the e<sup>+</sup>e<sup>-</sup> collision, and the simulation of the response of the detector to the particles of
-that final state.
+The simulation of the events observed in the JADE detector can be split into two large stages: the simulation of
+the final state of the e<sup>+</sup>e<sup>-</sup> collision and the simulation of the detector response to it.
 
 The first step of the simulation of the final state is the production of partons, i.e. quarks, gluons or other
-elementary particles. MC event generators describe this step precisely to some fixed order of perturbation theory.
-The next step is the simulation of the radiation of the produced particles, the parton shower, which improves the
-description of the final state. After the parton shower the hadronisation is simulated: the coloured partons (quarks
-and gluons) are recombined and split to form colourless particles, hadrons. Finally the decays of the unstable
-particles are simulated. The result is a set of stable or relatively long-lived particles, typically pions,
-electrons, muons, photons, protons, neutrons, kaons and a small fraction of undecayed heavier hadrons.
+elementary particles. This step is described by the MC event generators precisely up to some fixed order of
+perturbation theory. In the next step the radiation of the produced particles is simulated with the so-called
+parton shower algorithm, which improves the description of the final state. Then the hadronisation process is
+simulated: the coloured partons (quarks and gluons) are recombined and/or split to form colourless particles,
+hadrons. Finally the decays of unstable particles are simulated. The result is a set of stable or relatively
+long-lived particles: typically pions, electrons, muons, photons, protons, neutrons, kaons and a tiny fraction of
+undecayed heavier hadrons.
 
 ## <a name="generators">"Which generators to use?"</a>
 
-The most common processes of e<sup>+</sup>e<sup>-</sup> collisions can be simulated by many modern MC event
-generators. For example, e<sup>+</sup>e<sup>-</sup> → q q̄ can be simulated with Pythia 8, Sherpa, Herwig 7 or
-WHIZARD. For processes with more complicated final states, with higher order corrections, or beyond the Standard Model,
-specific generators can be used.
+The most common processes in $e^+e^-$ collisions can be simulated by many modern MC event generators,
+e.g. $e^+e^-\rightarrow q\bar{q}$ can be simulated by Pythia8, SHERPA, Herwig7 or WHIZARD.
+For more complicated final states, higher order corrections or physics beyond the Standard Model,
+specialised generators can be used.
 
-The generators used for the historic JADE productions (JETSET 6.3 and 7.4, PYTHIA 5.7, HERWIG 5.8 and 5.9, ARIADNE
-4.08, COJETS 6.23) are kept in the [JADE software](https://github.com/andriish/JADE) and can still be run.
+The JADE software repository also contains the generators of the historic JADE productions
+(JETSET 6.3/7.4, PYTHIA 5.7, HERWIG 5.8/5.9, ARIADNE 4.08 and COJETS 6.23), which can be used, e.g., to
+reproduce old results.
 
 ## <a name="settings">"Most important settings"</a>
 
-The most important general settings are the energy of the beams and the initial and final state radiation. The
-energy of the beams should match the energy of the JADE beams in the simulated data taking period (see the
-[run periods](/docs/jade-about)).
+The most important general settings are the energy of the beams and the initial and final state radiation.
+The energy of the beams should match the energy of the JADE beams in the simulated data-taking period; the run
+periods and their beam energies are listed in `jadesoft/info/jaderuns.dat` of the JADE software, see also
+[About JADE](/docs/jade-about). The output of the MC event generators should be written in a format that
+`convert_hepmc_to_jade` reads, e.g. HepMC2, HepMC3, HEPEVT or LHEF.
 
-The output of the generator should be written in a format that the `convert` utility of the JADE software reads,
-e.g. HepMC2, HepMC3 or LHEF.
+## <a name="simulation">"Detector simulation"</a>
 
-## <a name="detector">"Simulation of the detector"</a>
+The detector response is simulated by the JADE program `mcjade`. It tracks the generated particles through the
+detector and simulates its response with a fast, parametrised description of many effects: the smearing of the
+energies of photons and electrons, the photon conversions in the material in front of the calorimeter, the absorption
+losses and the shower profiles in the lead glass calorimeter. The parameters are chosen to give the best match to the
+data observed in the JADE detector. The result is written in the `BOS` format and is then reconstructed by `superv`
+in the same way as the real data.
 
-The generated events are converted with `convert_hepmc_to_jade` (directory `convert/`) into the CPROD format, the input of the JADE detector simulation:
+The detector configuration of the simulated period is selected in the steering card of `mcjade` with the date
+(`YEAR`, `MONTH`, `DAY`); e.g. the vertex chamber is simulated from May 1984 on, the old beam pipe geometry before.
+A toy simulation of the muon chambers can be switched on with the card `MUMC ON`.
 
-    convert_hepmc_to_jade -i hepmc3 -o jade events.hepmc3 events.cprod
+## <a name="chain">"The complete chain"</a>
 
-The detector simulation `mcjade` of the JADE software tracks the particles through the detector and simulates its
-response, with a fast, parametrised description of many effects (the smearing of the energies of photons and
-electrons, gamma conversions, absorption losses, the shapes of the showers in the lead glass). The configuration of
-the detector is chosen by a date (control cards `YEAR`, `MONTH`, `DAY`), which should be in the simulated data taking
-period. The output of `mcjade` is reconstructed with `superv` and analysed in the same way as the data, see
-[Understanding JADE software](/docs/jade-software).
+The events from a modern generator must first be converted into the `CPROD` format accepted by the
+JADE software with the `convert_hepmc_to_jade` utility:
 
-## <a name="examples">"Examples"</a>
+```
+convert_hepmc_to_jade -i hepmc3 -o jade events.hepmc3 events.cprod -e Mode=0
+```
 
-The test suite of the JADE software (directory `test/`, run with `jadetest.sh`) runs the whole chain: Pythia 8 →
-HepMC3 → `convert` → `mcjade` → `superv` → `ze4v` → `jzread` → `jtjob` → ROOT, for example for e<sup>+</sup>e<sup>-</sup>
-→ hadrons at 43.8 GeV with the detector configuration of 1985 and e<sup>+</sup>e<sup>-</sup> → μ<sup>+</sup>μ<sup>-</sup>
-at 34.6 GeV, and also the chain with the old generator PYTHIA 5.7. The steering cards of all programs are in
-`test/cards`, and they are a good starting point for a new production.
+The complete processing chain is then:
+
+1. event generation, e.g. Pythia8 → HepMC3 file;
+2. `convert_hepmc_to_jade` → `CPROD` file;
+3. `mcjade` → simulated detector response (BOS);
+4. `superv` → reconstructed events (BOS);
+5. `ze4v`, `jzread`, `jtjob` → HBOOK ntuple, converted to ROOT with `jade_h2root`;
+6. the physics analysis.
+
+The test suite of the [JADE software](/docs/jade-getting-started) runs this chain for several samples
+(hadronic events at 34.6 and 43.8 GeV, the latter with the detector configuration of 1985,
+$e^+e^-\rightarrow\mu^+\mu^-$ at 34.6 GeV, simple two-particle samples) and also the chain with the old generator
+PYTHIA 5.7. It contains the Pythia8 main program (`test/src/pythia8_JADE.cc`) and the steering cards (`test/cards`)
+that can be used as a starting point.

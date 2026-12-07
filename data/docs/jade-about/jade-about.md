@@ -27,10 +27,20 @@ The following are provided through this portal:
 
 *   Software tools
 
-    *   The [JADE software](/docs/jade-software), which reads, reconstructs and analyses the data and simulates the
-        detector, available in containers with all its dependencies. The [getting started guide](/docs/jade-getting-started)
-        shows how to install it, read a data tape and run an example analysis.
-    *   An older [Virtual Machine (VM)](/docs/jade-virtual-machine) image with the JADE software environment.
+    *   The [JADE software](/docs/jade-software), maintained in the
+        [JADE GitHub repository](https://github.com/andriish/JADE). It builds natively on Linux and macOS, and
+        official containers provide the complete JADE software environment
+        (see [Getting Started with JADE Open Data](/docs/jade-getting-started)).
+    *   A test suite and [analysis examples](/docs/jade-getting-started#examples) that read the primary datasets,
+        reconstruct the events and analyse them with Fortran or ROOT programs. The sources of the examples can be
+        adapted and recompiled by the user to look at different features of JADE data. This requires a minimal
+        understanding of the usage of the JADE software.
+    *   Tools to simulate the response of the JADE detector to events produced by modern Monte Carlo event
+        generators (see [Understanding JADE MC generation](/docs/jade-mc-generation)).
+    *   The [JADE computing notes](/search?q=&f=experiment%3AJADE&f=type%3ASupplementaries&l=list&order=desc&p=1&s=10&sort=mostrecent)
+        with the documentation of the original software.
+    *   A legacy [Virtual Machine (VM)](/docs/jade-virtual-machine) image with an older version of the JADE
+        software environment.
 
 ## The data tapes
 
@@ -39,6 +49,12 @@ of the JADE software converts them into the BOS format that the JADE software re
 `HEAD` bank with the run and event numbers, the date and the beam energy, the raw data of the detector components
 (e.g. `JETC` for the jet chamber), and, after the reconstruction, banks with its results (e.g. `PATR` for the tracks,
 `LGCL` for the lead glass clusters).
+
+The reconstructed BOS files contain the information that is needed for the analysis: tracks with their hits,
+calorimeter clusters, vertices, identified particles such as muons and electrons, and the information about the
+event selection (triggers). A BOS file is not the final event interpretation with a simple list of particles, but the
+best understanding of the event at the time of its reconstruction. For physics analyses the events are usually
+further processed into ntuples with physics observables (HBOOK or ROOT format).
 
 The content of the tapes was found by reading every file once with the `jadedatainfo` program of the JADE software:
 
