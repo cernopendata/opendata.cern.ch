@@ -134,20 +134,6 @@ original Korn shell scripts. The `jadeinstall.sh` script is a thin wrapper aroun
 of [CERNLIB](https://cernlib.web.cern.ch/cernlib/) from 2022 on, described in U. Schwickerath and A. Verbytskyi,
 "CERNLIB status", [arXiv:2303.07506](https://arxiv.org/abs/2303.07506). Packages are provided in the official
 containers, for CentOS Stream via the COPR repository `averbyts/JADE`, and for macOS via Homebrew recipes in the
-repository. Because of limitations of CERNLIB on 64-bit platforms, the 32-bit builds are the best tested
-configuration, but the 64-bit builds pass all the tests as well.
-
-**Bugs found.** The tests that compare the results of the ported software with the tapes found several bugs, some
-of them from the original ports, for example:
-
-* the reconstruction software packages were linked to the CERNLIB routines `zbug` and `z` instead of the routines
-  of the JADE software with the same names. As a result the calibration of part of the detector was disabled. This
-  bug had no influence on the results produced previously, which used the data reconstructed with the original
-  software, and it does not affect Monte Carlo;
-* the calibration files were not applied at all on little-endian hosts;
-* a loop of the pattern recognition (`PATROL`) was changed in the 1999 port so that it collected only a part of the
-  hits of a track;
-* digits of the card sequence numbers in columns 73–80 became part of some statements;
-* a missing type declaration made the beam energy and the magnetic field used by the lead glass corrections undefined.
+repository. The COPR packages are built from the recipes of [HEPrpms](https://github.com/andriish/HEPrpms), described in T. Hahn and A. Verbytskyi, "Deployment of High Energy Physics software with a standard method", [arXiv:2210.17261](https://arxiv.org/abs/2210.17261).
 
 The details are in the [repository](https://github.com/andriish/JADE).
