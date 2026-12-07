@@ -1,0 +1,76 @@
+[
+  {
+    "abstract": {
+      "description": "<p>Placeholder: JADE data tapes that are not yet classified into collision and simulated data. The numbers of events, the dates and the centre-of-mass energies will be filled in.</p><p>Tapes: JAD174.</p>"
+    },
+    "accelerator": "DESY-PETRA",
+    "collaboration": {
+      "name": "JADE collaboration",
+      "recid": "26050"
+    },
+    "collections": [
+      "JADE-Primary-Datasets"
+    ],
+    "collision_information": {
+      "energy": "12-46.7 GeV",
+      "type": "e+e-"
+    },
+    "date_created": [
+      "1979-1986"
+    ],
+    "date_published": "2026",
+    "distribution": {
+      "formats": [
+        "fpack"
+      ],
+      "number_events": 72809,
+      "number_files": 1,
+      "size": 116396280
+    },
+    "experiment": [
+      "JADE"
+    ],
+    "files": [
+      {
+        "checksum": "adler32:33740f97",
+        "size": 116396280,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD174/file006"
+      }
+    ],
+    "keywords": [
+      "e+e- physics"
+    ],
+    "license": {
+      "attribution": "CC0-1.0"
+    },
+    "methodology": {
+      "description": "<p>The events from the e+e- collisions were filtered by three trigger levels. The first relied on analog signals from scintillators and lead glass counters and filtered based on energy sums. The second level relied on the tracking chamber only accepted certain paths, while the third level was based on signals from the muon system.</p>"
+    },
+    "publisher": "CERN Open Data Portal",
+    "recid": "27999",
+    "title": "JADE data, tapes not yet classified (placeholder)",
+    "type": {
+      "primary": "Dataset",
+      "secondary": [
+        "Collision"
+      ]
+    },
+    "usage": {
+      "description": "The data are stored in the FPACK format of the JADE data tapes. They can be converted into the BOS format with the fptobos utility and reconstructed and analysed with the JADE software, available in containers. See the links below for instructions.",
+      "links": [
+        {
+          "description": "Getting started with JADE open data",
+          "url": "/docs/jade-getting-started"
+        },
+        {
+          "description": "Understanding JADE software",
+          "url": "/docs/jade-software"
+        },
+        {
+          "description": "Understanding JADE MC generation",
+          "url": "/docs/jade-mc-generation"
+        }
+      ]
+    }
+  }
+]
