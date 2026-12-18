@@ -28,8 +28,8 @@ The following are provided through this portal:
 *   Software tools
 
     *   The [JADE software](/docs/jade-software), maintained in the
-        [JADE GitHub repository](https://github.com/andriish/JADE). It builds natively on Linux and macOS, and
-        official containers provide the complete JADE software environment
+        [JADE GitHub repository](https://github.com/andriish/JADE). Pre-built packages are available for Fedora,
+        CentOS Stream and macOS on Apple Silicon
         (see [Getting Started with JADE Open Data](/docs/jade-getting-started)).
     *   A test suite and [analysis examples](/docs/jade-getting-started#examples) that read the primary datasets,
         reconstruct the events and analyse them with Fortran or ROOT programs. The sources of the examples can be

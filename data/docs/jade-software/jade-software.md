@@ -15,8 +15,9 @@ similar code, and it depends on CERNLIB. It was written for the IBM computers of
 systems with the IBM Fortran compiler; this version, reviewed in 2003, is the basis of the present one.
 
 The software has been ported to modern Linux and macOS systems. It is maintained in the GitHub repository
-[https://github.com/andriish/JADE](https://github.com/andriish/JADE), and can be built natively or used in the
-official containers, see [Getting Started with JADE Open Data](/docs/jade-getting-started).
+[https://github.com/andriish/JADE](https://github.com/andriish/JADE). Pre-built packages are available for Fedora
+and CentOS Stream (COPR repository `averbyts/JADE`) and for macOS on Apple Silicon (Homebrew tap `andriish/jade`);
+the software can also be built from the sources, see [Getting Started with JADE Open Data](/docs/jade-getting-started).
 
 ## <a name="content">Content of the software repository</a>
 
@@ -132,8 +133,8 @@ original Korn shell scripts. The `jadeinstall.sh` script is a thin wrapper aroun
 
 **CERNLIB.** The software uses the CERNLIB packages packlib, kernlib, mathlib and HIGZ. It uses the revived releases
 of [CERNLIB](https://cernlib.web.cern.ch/cernlib/) from 2022 on, described in U. Schwickerath and A. Verbytskyi,
-"CERNLIB status", [arXiv:2303.07506](https://arxiv.org/abs/2303.07506). Packages are provided in the official
-containers, for CentOS Stream via the COPR repository `averbyts/JADE`, and for macOS via Homebrew recipes in the
-repository. The COPR packages are built from the recipes of [HEPrpms](https://github.com/andriish/HEPrpms), described in T. Hahn and A. Verbytskyi, "Deployment of High Energy Physics software with a standard method", [arXiv:2210.17261](https://arxiv.org/abs/2210.17261).
+"CERNLIB status", [arXiv:2303.07506](https://arxiv.org/abs/2303.07506). Packages are provided for Fedora and CentOS
+Stream via the COPR repository `averbyts/JADE`, and for macOS via the Homebrew tap
+[andriish/jade](https://github.com/andriish/homebrew-jade). The COPR packages are built from the recipes of [HEPrpms](https://github.com/andriish/HEPrpms), described in T. Hahn and A. Verbytskyi, "Deployment of High Energy Physics software with a standard method", [arXiv:2210.17261](https://arxiv.org/abs/2210.17261).
 
 The details are in the [repository](https://github.com/andriish/JADE).

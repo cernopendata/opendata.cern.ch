@@ -1,6 +1,6 @@
 **Note:** the virtual machine image contains an older version of the JADE software
 environment and is kept for reference. The recommended way to use the JADE software
-is the official containers, see
+is the pre-built packages, see
 [Getting Started with JADE Open Data](/docs/jade-getting-started).
 
 1. [How to install VirtualBox](#vbox)
