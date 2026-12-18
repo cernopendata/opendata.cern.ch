@@ -1,0 +1,121 @@
+[
+  {
+    "abstract": {
+      "description": "<p>Monte Carlo events simulated for the JADE detector, with the year 1987 in the event headers: 535877 events. The dates in the event headers are between 1987-06-03 and 1987-11-06.</p><p>Events per centre-of-mass energy (from the beam energy in the event headers):</p><ul><li>36.4 GeV: 373885 events</li><li>36.6 GeV: 85223 events</li><li>37.2 GeV: 76769 events</li></ul><p>Tapes: JAD002.</p>"
+    },
+    "accelerator": "DESY-PETRA",
+    "collaboration": {
+      "name": "JADE collaboration",
+      "recid": "26050"
+    },
+    "collections": [
+      "JADE-Primary-Datasets"
+    ],
+    "collision_information": {
+      "energy": "36.4-37.2 GeV",
+      "type": "e+e-"
+    },
+    "date_created": [
+      "1987"
+    ],
+    "date_published": "2026",
+    "distribution": {
+      "formats": [
+        "fpack"
+      ],
+      "number_events": 535877,
+      "number_files": 10,
+      "size": 1633262400
+    },
+    "experiment": [
+      "JADE"
+    ],
+    "files": [
+      {
+        "checksum": "adler32:4d9a558b",
+        "size": 156867480,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file006"
+      },
+      {
+        "checksum": "adler32:78342e1e",
+        "size": 119390040,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file007"
+      },
+      {
+        "checksum": "adler32:00e04f94",
+        "size": 171004680,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file027"
+      },
+      {
+        "checksum": "adler32:baae47ea",
+        "size": 177768360,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file028"
+      },
+      {
+        "checksum": "adler32:53a20545",
+        "size": 169480080,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file029"
+      },
+      {
+        "checksum": "adler32:79e7d074",
+        "size": 161552160,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file030"
+      },
+      {
+        "checksum": "adler32:824dfcb4",
+        "size": 109882080,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file031"
+      },
+      {
+        "checksum": "adler32:14a90fec",
+        "size": 161413560,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file032"
+      },
+      {
+        "checksum": "adler32:eb391179",
+        "size": 156035880,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file033"
+      },
+      {
+        "checksum": "adler32:12c01e08",
+        "size": 249868080,
+        "uri": "root://eospublic.cern.ch//eos/opendata/jade/datasets/jadetapes/JAD002/file034"
+      }
+    ],
+    "keywords": [
+      "e+e- physics"
+    ],
+    "license": {
+      "attribution": "CC0-1.0"
+    },
+    "methodology": {
+      "description": "<p>The events were simulated with the JADE detector simulation program MCJADE and reconstructed with the JADE reconstruction program SUPERV. The events have the run number 0.</p><p>The numbers of events, the run numbers, the dates and the centre-of-mass energies were obtained from the HEAD banks of the events with the jadedatainfo utility of the JADE software.</p>"
+    },
+    "publisher": "CERN Open Data Portal",
+    "recid": "27087",
+    "title": "JADE simulated data 1987",
+    "type": {
+      "primary": "Dataset",
+      "secondary": [
+        "Simulated"
+      ]
+    },
+    "usage": {
+      "description": "The data are stored in the FPACK format of the JADE data tapes. They can be converted into the BOS format with the fptobos utility and reconstructed and analysed with the JADE software, available in containers. See the links below for instructions.",
+      "links": [
+        {
+          "description": "Getting started with JADE open data",
+          "url": "/docs/jade-getting-started"
+        },
+        {
+          "description": "Understanding JADE software",
+          "url": "/docs/jade-software"
+        },
+        {
+          "description": "Understanding JADE MC generation",
+          "url": "/docs/jade-mc-generation"
+        }
+      ]
+    }
+  }
+]
